@@ -21,7 +21,7 @@ export default function ToasterProvider() {
             theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
             richColors
             closeButton
-            duration={3000}
+            duration={2000}
         />
     );
 }

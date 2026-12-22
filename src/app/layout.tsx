@@ -1,11 +1,12 @@
-import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Inter, Geist } from 'next/font/google';
+import { cn } from '@/lib/utils';
 import ThemeProvider from '@/providers/ThemeProvider';
-import './globals.css';
 import ToasterProvider from '@/providers/ToasterProvider';
-import { cn } from "@/lib/utils";
+import type { Metadata } from 'next';
+import { Bricolage_Grotesque, Geist, Inter } from 'next/font/google';
+import './globals.css';
+import QueryProvider from '@/providers/QueryProvider';
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 const inter = Inter({
     subsets: ['latin'],
@@ -28,9 +29,18 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning className={cn("font-sans", geist.variable)}>
+        <html
+            lang="en"
+            suppressHydrationWarning
+            className={cn('font-sans', geist.variable)}
+        >
             <body className={`${inter.variable} ${bricolage.variable}`}>
-                <ThemeProvider>{children}<ToasterProvider/></ThemeProvider>
+                <ThemeProvider>
+                    <QueryProvider>
+                        {children}
+                        <ToasterProvider />
+                    </QueryProvider>
+                </ThemeProvider>
             </body>
         </html>
     );
