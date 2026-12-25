@@ -129,8 +129,10 @@ export default function Footer() {
                 {/* Bottom */}
                 <div className="mt-12 flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-muted-foreground">
-                        © {new Date().getFullYear()} PixelMart. All rights
+                        © 2026 PixelMart. All rights
                         reserved.
+                        {/* © {new Date().getFullYear()} PixelMart. All rights
+                        reserved. */}
                     </p>
 
                     <Link

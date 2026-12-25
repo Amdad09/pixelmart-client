@@ -9,7 +9,7 @@ import type { ReviewApplicationInput } from '@/types/seller-application';
 
 export default function SellerApplicationsTable() {
     const queryClient = useQueryClient();
-
+    const [viewId, setViewId] = useState<string | null>(null);
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [rejectionReason, setRejectionReason] = useState('');
 
@@ -114,6 +114,16 @@ export default function SellerApplicationsTable() {
                                             <div className="flex flex-wrap gap-2">
                                                 <button
                                                     onClick={() =>
+                                                        setViewId(
+                                                            application._id,
+                                                        )
+                                                    }
+                                                    className="rounded-md border px-3 py-1.5 hover:bg-muted"
+                                                >
+                                                    View
+                                                </button>
+                                                <button
+                                                    onClick={() =>
                                                         handleReview(
                                                             application._id,
                                                             {
@@ -145,9 +155,21 @@ export default function SellerApplicationsTable() {
                                                 </button>
                                             </div>
                                         ) : (
-                                            <span className="text-muted-foreground">
-                                                Reviewed
-                                            </span>
+                                            <>
+                                                <span className="mr-3 text-muted-foreground">
+                                                    Reviewed
+                                                </span>
+                                                <button
+                                                    onClick={() =>
+                                                        setViewId(
+                                                            application._id,
+                                                        )
+                                                    }
+                                                    className="rounded-md border px-3 py-1.5 hover:bg-muted"
+                                                >
+                                                    View
+                                                </button>
+                                            </>
                                         )}
 
                                         {selectedId === application._id && (
@@ -203,6 +225,96 @@ export default function SellerApplicationsTable() {
                     </table>
                 </div>
             )}
+            {viewId &&
+                (() => {
+                    const application = applications.find(
+                        (item) => item._id === viewId,
+                    );
+
+                    if (!application) return null;
+
+                    return (
+                        <div
+                            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+                            onClick={() => setViewId(null)}
+                        >
+                            <div
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="seller-details-title"
+                                className="w-full max-w-xl space-y-5 rounded-xl border bg-background p-6 shadow-xl"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <div className="flex items-center justify-between">
+                                    <h2
+                                        id="seller-details-title"
+                                        className="text-xl font-bold"
+                                    >
+                                        Seller Application Details
+                                    </h2>
+
+                                    <button
+                                        onClick={() => setViewId(null)}
+                                        className="rounded-md border px-3 py-1"
+                                    >
+                                        Close
+                                    </button>
+                                </div>
+
+                                <div className="space-y-4">
+                                    <div>
+                                        <p className="text-sm text-muted-foreground">
+                                            Store Name
+                                        </p>
+                                        <p className="font-semibold">
+                                            {application.storeName}
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-sm text-muted-foreground">
+                                            Description
+                                        </p>
+                                        <p className="whitespace-pre-wrap">
+                                            {application.description}
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-sm text-muted-foreground">
+                                            Application Status
+                                        </p>
+                                        <p className="font-medium capitalize">
+                                            {application.status}
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p className="text-sm text-muted-foreground">
+                                            Submitted Date
+                                        </p>
+                                        <p>
+                                            {new Date(
+                                                application.submittedAt,
+                                            ).toLocaleString()}
+                                        </p>
+                                    </div>
+
+                                    {application.rejectionReason && (
+                                        <div className="rounded-lg border border-red-500/30 bg-red-500/5 p-4">
+                                            <p className="font-semibold text-red-600">
+                                                Rejection Reason
+                                            </p>
+                                            <p className="mt-2 whitespace-pre-wrap text-sm">
+                                                {application.rejectionReason}
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+                    );
+                })()}
         </div>
     );
 }

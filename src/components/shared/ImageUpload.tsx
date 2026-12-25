@@ -1,6 +1,7 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { uploadService, type UploadedImage } from '@/services/uploads.service';
 
@@ -19,6 +20,12 @@ export default function ImageUpload({
     const inputRef = useRef<HTMLInputElement>(null);
     const [preview, setPreview] = useState('');
     const [isUploading, setIsUploading] = useState(false);
+
+    useEffect(() => {
+        if (!value) {
+            setPreview('');
+        }
+    }, [value]);
 
     const handleUpload = async (file?: File) => {
         if (!file) return;

@@ -79,7 +79,8 @@ export default function AuthShell({
                 </div>
 
                 <p className="relative text-xs text-white/40">
-                    © {new Date().getFullYear()} PixelMart. All rights reserved.
+                    © 2027 PixelMart. All rights reserved.
+                    {/* © {new Date().getFullYear()} PixelMart. All rights reserved. */}
                 </p>
             </aside>
         </main>

@@ -200,7 +200,7 @@ export default function ProductForm({ product }: ProductFormProps) {
 
                 <ImageUpload
                     value={image}
-                    uploadType="category"
+                    uploadType="product"
                     onChange={handleImageChange}
                     disabled={isSubmitting}
                 />
