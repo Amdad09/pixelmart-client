@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import { ordersService } from '@/services/orders.service';
+import { formatDate } from '@/lib/date';
 
 export default function PurchasesPage() {
     const {
@@ -51,9 +52,9 @@ export default function PurchasesPage() {
                                         Order #{order._id.slice(-8)}
                                     </p>
                                     <p className="text-xs text-muted-foreground">
-                                        {new Date(
+                                        {formatDate(
                                             order.createdAt,
-                                        ).toLocaleString()}
+                                        )}
                                     </p>
                                 </div>
 

@@ -1,6 +1,7 @@
 export type SellerApplicationStatus = 'pending' | 'approved' | 'rejected';
 
 export interface SellerApplication {
+    createdAt(createdAt: any): import("react").ReactNode;
     _id: string;
     userId: string;
     storeName: string;

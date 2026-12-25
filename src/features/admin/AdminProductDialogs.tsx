@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { X, ImageOff } from 'lucide-react';
+import { formatDateTime } from '@/lib/date';
 
 export interface AdminProductPreview {
     id?: string;
@@ -137,9 +138,9 @@ export function ProductPreviewDialog({ product, onClose }: DialogProps) {
                         <p className="text-sm text-muted-foreground">Created</p>
                         <p className="font-medium">
                             {product.createdAt
-                                ? new Date(
+                                ? formatDateTime(
                                       product.createdAt,
-                                  ).toLocaleDateString()
+                                  )
                                 : 'N/A'}
                         </p>
                     </div>

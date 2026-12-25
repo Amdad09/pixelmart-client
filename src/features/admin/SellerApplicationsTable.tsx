@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 
 import { sellerApplicationService } from '@/services/seller-applications.service';
 import type { ReviewApplicationInput } from '@/types/seller-application';
+import { formatDateTime } from '@/lib/date';
 
 export default function SellerApplicationsTable() {
     const queryClient = useQueryClient();
@@ -104,9 +105,9 @@ export default function SellerApplicationsTable() {
                                     </td>
 
                                     <td className="whitespace-nowrap p-4">
-                                        {new Date(
+                                        {formatDateTime(
                                             application.submittedAt,
-                                        ).toLocaleDateString()}
+                                        )}
                                     </td>
 
                                     <td className="min-w-52 p-4">

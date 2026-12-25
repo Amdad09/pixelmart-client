@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { Search, ShieldBan, ShieldCheck } from 'lucide-react';
 
 import { usersService, type AdminUser } from '@/services/users.service';
+import { formatDate } from '@/lib/date';
 
 export default function UsersTable() {
     const [users, setUsers] = useState<AdminUser[]>([]);
@@ -174,10 +175,7 @@ export default function UsersTable() {
                                     </td>
                                     <td className="px-4 py-3 text-muted-foreground">
                                         {user.createdAt
-                                            ? new Date(
-                                                  user.createdAt,
-                                              ).toLocaleDateString()
-                                            : '—'}
+                                            ?formatDate(user.createdAt): '—'}
                                     </td>
                                     <td className="px-4 py-3 text-right">
                                         {user.role !== 'admin' && (

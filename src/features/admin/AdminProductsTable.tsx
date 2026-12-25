@@ -15,6 +15,7 @@ import {
 } from '@/services/admin-product.service';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
+import { formatDate } from '@/lib/date';
 
 export default function AdminProductsTable() {
     const [products, setProducts] = useState<AdminProduct[]>([]);
@@ -210,9 +211,9 @@ export default function AdminProductsTable() {
                                         </td>
                                         <td className="px-4 py-3 text-muted-foreground">
                                             {product.createdAt
-                                                ? new Date(
+                                                ? formatDate(
                                                       product.createdAt,
-                                                  ).toLocaleDateString()
+                                                  )
                                                 : '—'}
                                         </td>
                                         <td className="px-4 py-3">
