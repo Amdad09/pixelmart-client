@@ -80,7 +80,6 @@ export default function AuthShell({
 
                 <p className="relative text-xs text-white/40">
                     © 2027 PixelMart. All rights reserved.
-                    {/* © {new Date().getFullYear()} PixelMart. All rights reserved. */}
                 </p>
             </aside>
         </main>
