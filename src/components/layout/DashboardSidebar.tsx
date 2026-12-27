@@ -1,20 +1,20 @@
 'use client';
 
+import {
+    ChartNoAxesCombined,
+    CreditCard,
+    FolderOpen,
+    LayoutDashboard,
+    Package,
+    ShoppingBag,
+    Star,
+    Store,
+    UserRound,
+    Users,
+    Wallet,
+} from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-    LayoutDashboard,
-    ShoppingBag,
-    Package,
-    Users,
-    Store,
-    CreditCard,
-    Star,
-    Wallet,
-    UserRound,
-    FolderOpen,
-    ChartNoAxesCombined,
-} from 'lucide-react';
 
 type Role = 'buyer' | 'seller' | 'admin';
 
@@ -37,12 +37,10 @@ const navigation = {
             icon: Package,
         },
         {
-            label: 'Sales',
-            href: '/dashboard/seller/sales',
+            label: 'Sales & Earnings',
+            href: '/dashboard/seller/orders',
             icon: ChartNoAxesCombined,
         },
-        { label: 'Earnings', href: '/dashboard/seller/earnings', icon: Wallet },
-        { label: 'Reviews', href: '/dashboard/seller/reviews', icon: Star },
         {
             label: 'Profile',
             href: '/dashboard/seller/profile',
