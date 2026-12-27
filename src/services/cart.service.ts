@@ -1,17 +1,17 @@
-import { apiDelete, apiGet, apiPatch, apiPost } from '@/lib/api';
+import { apiGet, apiPost, apiPatch, apiDelete } from '@/lib/api';
 
 export interface CartItem {
     productId: string;
     title: string;
     slug: string;
     price: number;
-    imageUrl: string;
+    imageUrl?: string;
     sellerId: string;
     quantity: number;
     itemTotal: number;
 }
 
-export interface CartData {
+export interface Cart {
     items: CartItem[];
     totalItems: number;
     subtotal: number;
@@ -23,42 +23,25 @@ interface ApiResponse<T> {
     data: T;
 }
 
-const BASE_URL = '/api/cart';
-
 export const cartService = {
-    getCart: async (): Promise<CartData> => {
-        const response = await apiGet<ApiResponse<CartData>>(BASE_URL);
+    getCart: async () => {
+        const response = await apiGet<ApiResponse<Cart>>('/api/cart');
         return response.data;
     },
 
-    addItem: async (productId: string, quantity = 1): Promise<CartData> => {
-        const response = await apiPost<ApiResponse<CartData>>(
-            `${BASE_URL}/items`,
-            { productId, quantity },
-        );
-        return response.data;
-    },
+    addItem: (productId: string, quantity = 1) =>
+        apiPost<ApiResponse<Cart>>('/api/cart/items', {
+            productId,
+            quantity,
+        }),
 
-    updateItem: async (
-        productId: string,
-        quantity: number,
-    ): Promise<CartData> => {
-        const response = await apiPatch<ApiResponse<CartData>>(
-            `${BASE_URL}/items/${productId}`,
-            { quantity },
-        );
-        return response.data;
-    },
+    updateItem: (productId: string, quantity: number) =>
+        apiPatch<ApiResponse<Cart>>(`/api/cart/items/${productId}`, {
+            quantity,
+        }),
 
-    removeItem: async (productId: string): Promise<CartData> => {
-        const response = await apiDelete<ApiResponse<CartData>>(
-            `${BASE_URL}/items/${productId}`,
-        );
-        return response.data;
-    },
+    removeItem: (productId: string) =>
+        apiDelete<ApiResponse<Cart>>(`/api/cart/items/${productId}`),
 
-    clearCart: async (): Promise<CartData> => {
-        const response = await apiDelete<ApiResponse<CartData>>(BASE_URL);
-        return response.data;
-    },
+    clearCart: () => apiDelete<ApiResponse<Cart>>('/api/cart'),
 };
