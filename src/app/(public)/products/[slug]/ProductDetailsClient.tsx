@@ -3,9 +3,12 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+
 import { productService } from '@/services/products.service';
 import type { Product } from '@/types/product';
 import { formatBDT } from '@/lib/money';
+import AddToCartButton from '@/features/cart/AddToCartButton';
+import { authClient } from '@/lib/auth-client';
 
 interface ProductDetailsPageProps {
     slug: string;
@@ -14,6 +17,11 @@ interface ProductDetailsPageProps {
 export default function ProductDetailsClient({
     slug,
 }: ProductDetailsPageProps) {
+    const { data: session } = authClient.useSession();
+
+    const isBuyer =
+        (session?.user as { role?: string } | undefined)?.role === 'buyer';
+
     const [product, setProduct] = useState<Product | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -114,6 +122,11 @@ export default function ProductDetailsClient({
                             Digital product
                         </p>
                     </div>
+
+                    <AddToCartButton
+                        productId={product._id}
+                        isBuyer={isBuyer}
+                    />
                 </div>
             </div>
         </main>
