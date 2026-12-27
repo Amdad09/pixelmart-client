@@ -1,8 +1,8 @@
 'use client';
 
+import { orderService } from '@/services/orders.service';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { ordersService } from '@/services/orders.service';
 
 export default function CheckoutPage() {
     const [loading, setLoading] = useState(false);
@@ -11,15 +11,16 @@ export default function CheckoutPage() {
         try {
             setLoading(true);
 
-            const response = await ordersService.checkout();
+            const response = await orderService.checkout();
 
-            window.location.assign(response.data.checkoutUrl);
+            window.location.assign(response.checkoutUrl);
         } catch (error) {
             toast.error(
                 error instanceof Error
                     ? error.message
                     : 'Unable to start checkout',
             );
+
             setLoading(false);
         }
     };
