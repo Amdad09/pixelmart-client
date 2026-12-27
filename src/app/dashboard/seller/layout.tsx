@@ -5,6 +5,8 @@ const navigation = [
     { label: 'Overview', href: '/dashboard/seller' },
     { label: 'My Products', href: '/dashboard/seller/products' },
     { label: 'Add Product', href: '/dashboard/seller/products/add' },
+    { label: 'Orders & Earnings', href: '/dashboard/seller/orders' },
+    { label: 'My Profile', href: '/dashboard/seller/profile' },
 ];
 
 export default function SellerLayout({ children }: { children: ReactNode }) {
