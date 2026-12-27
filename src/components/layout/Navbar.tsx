@@ -92,7 +92,7 @@ export default function Navbar() {
 
                                 <Link
                                     href="/register"
-                                    className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                                    className="btn-pro bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                                 >
                                     Get Started
                                 </Link>
