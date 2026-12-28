@@ -15,9 +15,19 @@ export default function GoogleSignInButton() {
         try {
             setIsLoading(true);
 
+            const params = new URLSearchParams(window.location.search);
+            const requestedPath = params.get('callbackUrl');
+
+            const callbackURL =
+                requestedPath?.startsWith('/') &&
+                !requestedPath.startsWith('//') &&
+                !requestedPath.includes('\\')
+                    ? `${window.location.origin}${requestedPath}`
+                    : `${window.location.origin}/`;
+
             const { error } = await authClient.signIn.social({
                 provider: 'google',
-                callbackURL: '/dashboard',
+                callbackURL,
             });
 
             if (error) {

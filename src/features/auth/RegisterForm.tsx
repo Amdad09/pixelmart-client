@@ -51,9 +51,20 @@ export default function RegisterForm() {
                 return;
             }
 
+            const params = new URLSearchParams(window.location.search);
+            const requestedPath = params.get('callbackUrl');
+
+            const redirectTo =
+                requestedPath?.startsWith('/') &&
+                !requestedPath.startsWith('//') &&
+                !requestedPath.includes('\\')
+                    ? requestedPath
+                    : '/';
+
             toast.success('Account created successfully!');
-            router.push('/dashboard');
+            router.replace(redirectTo);
             router.refresh();
+
         } catch {
             toast.error('Something went wrong. Please try again.');
         }
