@@ -74,10 +74,10 @@ export interface SellerSalesResponse {
 }
 
 export const orderService = {
-    checkout: async (): Promise<CheckoutResult> => {
+    checkout: async (productId?: string): Promise<CheckoutResult> => {
         const response = await apiPost<ApiResponse<CheckoutResult>>(
             '/api/orders/checkout',
-            {},
+            productId ? { productId } : {},
         );
 
         return response.data;

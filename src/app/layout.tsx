@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Geist, Inter } from 'next/font/google';
 import './globals.css';
 import QueryProvider from '@/providers/QueryProvider';
+import FloatingShoppingAssistant from '@/features/ai/FloatingShoppingAssistant';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -38,6 +39,7 @@ export default function RootLayout({
                 <ThemeProvider>
                     <QueryProvider>
                         {children}
+                        <FloatingShoppingAssistant />
                         <ToasterProvider />
                     </QueryProvider>
                 </ThemeProvider>

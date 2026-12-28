@@ -3,41 +3,32 @@
 
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
+import { Moon, Sun } from 'lucide-react';
 
 export default function ThemeToggle() {
-    const { theme, setTheme } = useTheme();
+    const { resolvedTheme, setTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         setMounted(true);
     }, []);
 
-    if (!mounted) {
-        return (
-            <div className="h-10 w-36 rounded-md border border-border bg-card" />
-        );
-    }
+    const isDark = resolvedTheme === 'dark';
 
     return (
-        <div className="flex items-center gap-1 rounded-md border border-border bg-card p-1">
-            {[
-                { value: 'light', label: 'Light' },
-                { value: 'dark', label: 'Dark' },
-                { value: 'system', label: 'System' },
-            ].map((option) => (
-                <button
-                    key={option.value}
-                    type="button"
-                    onClick={() => setTheme(option.value)}
-                    className={`rounded px-3 py-1.5 text-sm transition-colors ${
-                        theme === option.value
-                            ? 'bg-primary text-primary-foreground'
-                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-                    }`}
-                >
-                    {option.label}
-                </button>
-            ))}
-        </div>
+        <button
+            type="button"
+            disabled={!mounted}
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-all duration-200 hover:border-primary hover:bg-primary/10 active:scale-95 disabled:opacity-70"
+        >
+            {mounted && isDark ? (
+                <Sun className="size-[19px]" />
+            ) : (
+                <Moon className="size-[19px]" />
+            )}
+        </button>
     );
 }

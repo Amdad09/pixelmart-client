@@ -22,7 +22,7 @@ export default function DashboardShell({
         <div className="min-h-screen bg-muted/30">
             <DashboardTopbar name={name} email={email} role={role} />
 
-            <div className="mx-auto flex max-w-[1600px]">
+            <div className="mx-auto flex min-h-[calc(100vh-72px)] max-w-[1600px]">
                 <DashboardSidebar role={role} />
 
                 <div className="min-w-0 flex-1">

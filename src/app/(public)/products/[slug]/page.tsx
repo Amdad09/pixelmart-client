@@ -150,10 +150,9 @@ function ProductDetailsContent() {
         try {
             setPurchaseLoading(true);
 
-            // Existing checkout API uses cart items.
-            await cartService.addItem(product._id);
-
-            const result = await orderService.checkout();
+            // Buy Now purchases only this product.
+            // It does not add anything to the cart.
+            const result = await orderService.checkout(product._id);
 
             window.location.assign(result.checkoutUrl);
         } catch (error) {
