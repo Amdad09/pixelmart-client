@@ -13,6 +13,7 @@ import { authClient } from '@/lib/auth-client';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Field, FieldLabel, FieldError } from '@/components/ui/field';
+import GoogleSignInButton from './GoogleSignInButton';
 
 export default function LoginForm() {
     const router = useRouter();
@@ -60,6 +61,18 @@ export default function LoginForm() {
             className="space-y-5"
             noValidate
         >
+            <div className="space-y-4">
+                <GoogleSignInButton />
+
+                <div className="relative flex items-center">
+                    <div className="flex-1 border-t border-border" />
+                    <span className="px-4 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                        Or continue with email
+                    </span>
+                    <div className="flex-1 border-t border-border" />
+                </div>
+            </div>
+
             <Field data-invalid={!!form.formState.errors.email}>
                 <FieldLabel htmlFor="login-email">Email address</FieldLabel>
                 <Input
