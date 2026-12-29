@@ -24,8 +24,7 @@ const nextConfig: NextConfig = {
         return [
             {
                 source: '/api/auth/:path*',
-                destination:
-                    'https://pixelmart-server-badk.onrender.com/api/auth/:path*',
+                destination: `${process.env.BACKEND_URL}/api/auth/:path*`,
             },
         ];
     },
