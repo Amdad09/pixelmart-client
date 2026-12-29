@@ -1,9 +1,12 @@
 /* eslint-disable react-hooks/set-state-in-effect */
+
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
+import { useTheme } from 'next-themes';
+
+import { Button } from '@/components/ui/button';
 
 export default function ThemeToggle() {
     const { resolvedTheme, setTheme } = useTheme();
@@ -13,22 +16,37 @@ export default function ThemeToggle() {
         setMounted(true);
     }, []);
 
+    if (!mounted) {
+        return (
+            <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                disabled
+                aria-label="Toggle theme"
+                title="Toggle theme"
+            >
+                <Sun className="size-5" />
+            </Button>
+        );
+    }
+
     const isDark = resolvedTheme === 'dark';
 
     return (
-        <button
+        <Button
             type="button"
-            disabled={!mounted}
+            variant="ghost"
+            size="icon"
             onClick={() => setTheme(isDark ? 'light' : 'dark')}
             aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
             title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-all duration-200 hover:border-primary hover:bg-primary/10 active:scale-95 disabled:opacity-70"
         >
-            {mounted && isDark ? (
-                <Sun className="size-[19px]" />
+            {isDark ? (
+                <Sun className="size-5" />
             ) : (
-                <Moon className="size-[19px]" />
+                <Moon className="size-5" />
             )}
-        </button>
+        </Button>
     );
 }
